@@ -642,25 +642,52 @@ function bot(){
   if(on) setTimeout(()=>$("#bq").focus({preventScroll:true}),300);
 }
 function ask(t){ $("#bq").value=t; send(); }
+const nrm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 function localAnswer(q){
-  const l=q.toLowerCase(), hit=VA().filter(a=>l.includes(a.name.toLowerCase().replace(/[+]/g,"")));
-  if(hit.length) return hit.map(a=>`<b>${esc(a.name)}</b> (${esc(a.cat)})${money(a.price)?` · ${esc(money(a.price))}`:""}<br>${esc(a.desc)}`).join("<br><br>")+waBtn("Me interesa "+hit[0].name+". ¿Me ayudan?");
-  return `Tenemos: ${VA().map(a=>esc(a.name)).join(", ")}. Para confirmar disponibilidad o precios, escríbenos y te atendemos enseguida.`+waBtn("Quisiera información: "+q);
+  const l=nrm(q), V=VA(), F=CONFIG.faq, T=re=>re.test(l);
+  const faq=re=>{ const f=F.find(x=>re.test(nrm(x.q))); return f?esc(f.a):""; };
+  const names=V.map(a=>esc(a.name)).join(", ");
+  const hit=V.filter(a=>l.includes(nrm(a.name).replace(/[+]/g,"")));
+  let r="", ask="Quisiera información: "+q;
+  if(hit.length){ r=hit.map(a=>`<b>${esc(a.name)}</b> (${esc(a.cat)})${money(a.price)?` · <b>${esc(money(a.price))}</b>`:""}<br>${esc(a.desc)}`).join("<br><br>")+(hit.some(a=>!money(a.price))?"<br><br>El precio y la disponibilidad te los confirmamos por WhatsApp.":""); ask="Me interesa "+hit[0].name+". ¿Me ayudan?"; }
+  else if(T(/^(hola|buenas|buenos|hey|saludos|que tal)/)) r="¡Hola! 👋 Soy el asistente de STREAMHUB. Puedo contarte qué aplicaciones tenemos, precios o cómo comprar. ¿Qué te interesa?";
+  else if(T(/(pelicula|serie|capitulo|temporada|disponible|esta en|estan en|en que (esta|plataforma|app)|donde (ver|esta|puedo)|ver )/)) r="No puedo confirmar en qué plataforma está un título en este momento. Escríbenos por WhatsApp y lo revisamos contigo.";
+  else if(T(/(\bque es\b|quienes son|quien es|de que se trata|a que se dedican|que hacen|que venden|streamhub)/)) r=`STREAMHUB es una tienda de servicios digitales: te damos acceso a ${V.slice(0,5).map(a=>esc(a.name)).join(", ")} y más (${V.length} aplicaciones en total). Eliges tu app, nos escribes por WhatsApp y te entregamos tu servicio con soporte.`;
+  else if(T(/(pago|pagar|transferenc|deuna|tarjeta|efectivo|metodo)/)) r=faq(/pago/)||"Te indicamos las formas de pago por WhatsApp al momento de tu pedido.";
+  else if(T(/(entrega|tarda|demora|cuanto tiempo|rapido|cuando)/)) r=faq(/entrega|tarda/)||"La entrega es rápida una vez confirmado el pago.";
+  else if(T(/(precio|cuesta|cuanto (cuesta|vale|es|sale|cobran)|valor|costo|barato)/)){ const P=V.filter(a=>money(a.price)); r=P.length?"Precios actuales:<br>"+P.map(a=>`• ${esc(a.name)}: <b>${esc(money(a.price))}</b>`).join("<br>")+(P.length<V.length?"<br>Para las demás apps, consúltanos por WhatsApp.":""):"Los precios te los confirmamos por WhatsApp según la aplicación que elijas."; }
+  else if(T(/(catalogo|apps|aplicaciones|que tienen|que ofrecen|servicios|lista)/)) r=`Tenemos ${V.length} aplicaciones: ${names}.`;
+  else if(T(/(soporte|falla|problema|garantia|ayuda|no funciona)/)) r=faq(/soporte|falla/)||"Tenemos soporte durante toda tu suscripción. Escríbenos por WhatsApp.";
+  else if(T(/(compro|comprar|pedido|adquir|contrat|quiero|como se)/)) r=faq(/pedido|comprar|adquir/)||"Toca la aplicación que quieras y escríbenos por WhatsApp.";
+  else { let best=null,sc=0; const ws=l.split(/\W+/).filter(w=>w.length>3); F.forEach(f=>{ const t=nrm(f.q+" "+f.a); const n=ws.filter(w=>t.includes(w)).length; if(n>sc){sc=n;best=f;} }); r=best?esc(best.a):`Puedo ayudarte con nuestras aplicaciones (${names}), precios y cómo comprar. Para otras consultas, escríbenos por WhatsApp.`; }
+  return r+waBtn(ask);
+}
+async function extOne(prompt,model){
+  const c=new AbortController(), t=setTimeout(()=>c.abort(),11000);
+  try{
+    const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model,messages:[{role:"user",content:prompt}]}),signal:c.signal});
+    if(!r.ok) throw new Error("http "+r.status);
+    const j=await r.json();
+    let x=((j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"").trim();
+    x=x.split("\n").filter(l=>!/pollinations/i.test(l)).join("\n").replace(/\n-{3,}[\s\S]*$/,"").trim();
+    if(x.length<2) throw new Error("vacío");
+    return x;
+  } finally { clearTimeout(t); }
 }
 async function extAI(prompt){
-  const c=new AbortController(), t=setTimeout(()=>c.abort(),15000);
-  try{ const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"openai",messages:[{role:"user",content:prompt}]}),signal:c.signal});
-    const j=await r.json(); return ((j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||"").trim()||null; }
-  finally{ clearTimeout(t); }
+  for(const m of ["openai","mistral","openai"]){ try{ return await extOne(prompt,m); }catch(e){ await new Promise(r=>setTimeout(r,700)); } }
+  return null;
 }
 async function aiAnswer(q){
   const s = await (window.claude && window.claude.use ? window.claude.use("sample") : null);
   const cat = VA().map(a=>`- ${a.name} (${a.cat})${money(a.price)?`, precio: ${money(a.price)}`:", precio: no publicado"}: ${a.desc}`).join("\n");
   const prompt = `Eres el asistente virtual de STREAMHUB, una tienda de servicios digitales (streaming, música, anime, herramientas) en Ecuador. Atiendes a clientes en un chat dentro de la página web.
-REGLAS: Responde SIEMPRE en español, amable, claro y breve (máximo 4 frases). Usa solo la información de abajo. Si no sabes algo (precios no publicados, disponibilidad exacta, métodos de pago, si una película está en una plataforma), dilo con honestidad y sugiere confirmarlo por WhatsApp. No inventes precios, descuentos ni condiciones. Para comprar, el cliente debe escribir por WhatsApp. Puedes recomendar apps según los gustos del cliente. Texto plano, sin markdown.
+REGLAS: Responde SIEMPRE en español, amable, claro y breve (máximo 4 frases). Usa solo la información de abajo. Si no sabes algo (precios no publicados, disponibilidad exacta, métodos de pago, si una película está en una plataforma), dilo con honestidad y sugiere confirmarlo por WhatsApp. No inventes precios, descuentos ni condiciones. Para comprar, el cliente debe escribir por WhatsApp. Si preguntan qué es STREAMHUB, explica que es una tienda de servicios digitales donde se elige una app y se compra por WhatsApp. Puedes recomendar apps según los gustos del cliente. Texto plano, sin markdown.
 CATÁLOGO:
 ${cat}
 ${CONFIG.aiNotes?`INFORMACIÓN EXTRA DEL NEGOCIO:\n${CONFIG.aiNotes}\n`:""}
+PREGUNTAS FRECUENTES DEL NEGOCIO:
+${CONFIG.faq.map(f=>`- ${f.q} ${f.a}`).join("\n")}
 CONVERSACIÓN PREVIA:
 ${hist.slice(-6).map(m=>(m.r==="u"?"Cliente: ":"Asistente: ")+m.t).join("\n")||"(ninguna)"}
 Cliente: ${q}
