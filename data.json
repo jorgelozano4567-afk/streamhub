@@ -1,0 +1,160 @@
+{
+ "whatsapp": "593968939887",
+ "pill": "Atención por WhatsApp",
+ "heroTitle": "Tus aplicaciones favoritas, <em>en un solo lugar</em>",
+ "heroText": "Mira qué servicios tenemos disponibles y escríbenos por WhatsApp para adquirir el tuyo de forma rápida y segura.",
+ "msgGeneral": "¡Hola STREAMHUB! 👋 Me gustaría conocer más sobre sus servicios. ¿Me pueden orientar con la disponibilidad y las formas de pago? ¡Gracias! 😊",
+ "msgApp": "¡Hola STREAMHUB! 👋 Me interesa {app}. ¿Me pueden contar cómo funciona, la disponibilidad y las formas de pago? ¡Gracias! 😊",
+ "bullets": [
+  "Entrega rápida de tu servicio",
+  "Soporte durante toda tu suscripción",
+  "Atención personalizada por WhatsApp"
+ ],
+ "faq": [
+  {
+   "q": "¿Cómo hago mi pedido?",
+   "a": "Toca la aplicación que quieras y presiona el botón de WhatsApp. Te responderemos con la información y los pasos a seguir."
+  },
+  {
+   "q": "¿Cuánto tarda la entrega?",
+   "a": "Normalmente en pocos minutos una vez confirmado el pago."
+  },
+  {
+   "q": "¿Tienen soporte si algo falla?",
+   "a": "Sí. Escríbenos por el mismo chat y te ayudamos."
+  },
+  {
+   "q": "¿Qué formas de pago aceptan?",
+   "a": "Te las indicamos por WhatsApp al momento de tu pedido."
+  }
+ ],
+ "aiOn": true,
+ "aiNotes": "",
+ "apps": [
+  {
+   "name": "Netflix",
+   "cat": "Video",
+   "c1": "#e50914",
+   "c2": "#7a0509",
+   "g": "N",
+   "price": "4,75",
+   "img": "img/netflix.webp",
+   "desc": "Series, películas y documentales sin límites."
+  },
+  {
+   "name": "Disney+",
+   "cat": "Video",
+   "c1": "#1e3fae",
+   "c2": "#0b1a5e",
+   "g": "D+",
+   "price": "4,75",
+   "img": "img/disney.webp",
+   "desc": "Disney, Pixar, Marvel, Star Wars y National Geographic."
+  },
+  {
+   "name": "Max",
+   "cat": "Video",
+   "c1": "#6d28d9",
+   "c2": "#2a0e66",
+   "g": "M",
+   "price": "4,00",
+   "img": "img/max.webp",
+   "desc": "Series originales, cine y estrenos de HBO."
+  },
+  {
+   "name": "Prime Video",
+   "cat": "Video",
+   "c1": "#0ea5e9",
+   "c2": "#0a3d62",
+   "g": "P",
+   "price": "4,50",
+   "img": "img/prime-video.webp",
+   "desc": "Películas, series y originales de Amazon."
+  },
+  {
+   "name": "Paramount+",
+   "cat": "Video",
+   "c1": "#2563eb",
+   "c2": "#0f2a6b",
+   "g": "P+",
+   "price": "4,50",
+   "img": "img/paramount.webp",
+   "desc": "Cine, series y deportes en vivo."
+  },
+  {
+   "name": "Apple TV+",
+   "cat": "Video",
+   "c1": "#3f3f46",
+   "c2": "#09090b",
+   "g": "tv",
+   "price": "5",
+   "img": "img/apple-tv.webp",
+   "desc": "Producciones originales con calidad de cine."
+  },
+  {
+   "name": "Vix",
+   "cat": "Video",
+   "c1": "#f97316",
+   "c2": "#7c2d12",
+   "g": "V",
+   "price": "5",
+   "img": "img/vix.webp",
+   "desc": "Novelas, series y TV en español."
+  },
+  {
+   "name": "YouTube Premium",
+   "cat": "Video",
+   "c1": "#ef4444",
+   "c2": "#7f1d1d",
+   "g": "▶",
+   "price": "",
+   "img": "",
+   "desc": "YouTube sin anuncios y con reproducción en segundo plano."
+  },
+  {
+   "name": "Spotify",
+   "cat": "Música",
+   "c1": "#1db954",
+   "c2": "#0b4a22",
+   "g": "S",
+   "price": "",
+   "img": "img/spotify.webp",
+   "desc": "Música y podcasts sin interrupciones."
+  },
+  {
+   "name": "Crunchyroll",
+   "cat": "Anime",
+   "c1": "#f97316",
+   "c2": "#9a3412",
+   "g": "C",
+   "price": "4",
+   "img": "img/crunchyroll.webp",
+   "desc": "El mayor catálogo de anime, en simulcast."
+  },
+  {
+   "name": "ChatGPT",
+   "cat": "Herramientas",
+   "c1": "#10a37f",
+   "c2": "#064e3b",
+   "g": "AI",
+   "price": "",
+   "img": "img/chatgpt.webp",
+   "desc": "Asistente de inteligencia artificial para estudiar y trabajar."
+  },
+  {
+   "name": "Canva Pro",
+   "cat": "Herramientas",
+   "c1": "#06b6d4",
+   "c2": "#7c3aed",
+   "g": "Ca",
+   "price": "",
+   "img": "img/canva.webp",
+   "desc": "Diseño profesional con todas las funciones premium."
+  }
+ ],
+ "admin": {
+  "user": "admin",
+  "salt": "shub26",
+  "hash": "3507674499620281"
+ }
+}
