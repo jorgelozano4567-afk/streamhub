@@ -42,7 +42,7 @@
    "c1": "#e50914",
    "c2": "#7a0509",
    "g": "N",
-   "price": "3,75",
+   "price": "4,75",
    "img": "img/netflix.webp",
    "desc": "Series, películas y documentales sin límites."
   },
@@ -52,7 +52,7 @@
    "c1": "#1e3fae",
    "c2": "#0b1a5e",
    "g": "D+",
-   "price": "3,75",
+   "price": "4,75",
    "img": "img/disney.webp",
    "desc": "Disney, Pixar, Marvel, Star Wars y National Geographic."
   },
