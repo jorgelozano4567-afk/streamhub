@@ -155,16 +155,6 @@
    "price": "",
    "img": "img/canva.webp",
    "desc": "Diseño profesional con todas las funciones premium."
-  },
-  {
-   "name": "Nueva app",
-   "cat": "Video",
-   "c1": "#7c6cff",
-   "c2": "#22d3ee",
-   "g": "N",
-   "price": "",
-   "img": "",
-   "desc": "Descripción"
   }
  ],
  "admin": {
