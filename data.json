@@ -127,16 +127,6 @@
    "desc": "Música y podcasts sin interrupciones."
   },
   {
-   "name": "Crunchyroll",
-   "cat": "Anime",
-   "c1": "#f97316",
-   "c2": "#9a3412",
-   "g": "C",
-   "price": "4",
-   "img": "img/crunchyroll.webp",
-   "desc": "El mayor catálogo de anime, en simulcast."
-  },
-  {
    "name": "ChatGPT",
    "cat": "Herramientas",
    "c1": "#10a37f",
@@ -145,6 +135,16 @@
    "price": "",
    "img": "img/chatgpt.webp",
    "desc": "Asistente de inteligencia artificial para estudiar y trabajar."
+  },
+  {
+   "name": "Crunchyroll",
+   "cat": "Anime",
+   "c1": "#f97316",
+   "c2": "#9a3412",
+   "g": "C",
+   "price": "4",
+   "img": "img/crunchyroll.webp",
+   "desc": "El mayor catálogo de anime, en simulcast."
   },
   {
    "name": "Canva Pro",
